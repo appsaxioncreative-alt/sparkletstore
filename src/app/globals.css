@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f4ef;
+  --surface: #ebe7de;
+  --ink: #1c2521;
+  --muted: #77736a;
+
+  --gold: #c9a227;
+  --gold-dark: #9a7414;
+  --gold-light: #e8d28a;
+
+  --line: #ddd8cc;
+}
+
+/*
+  Tailwind v4 needs custom tokens registered here before utilities
+  like bg-surface / text-ink / text-primary / font-display exist.
+  Without this block those class names compile to nothing, which is
+  why the page was rendering unstyled.
+*/
+@theme {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--gold);
+  --color-primary-dark: var(--gold-dark);
+  --color-accent: var(--gold-light);
+  --color-accent-dark: var(--gold-dark);
+
+  --color-line: var(--line);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+/* Entrance + interaction animations. Respects the existing
+   prefers-reduced-motion block above, which already zeroes out
+   all animation-duration globally. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fade-in 280ms ease both;
+}
+
+.animate-rise-in {
+  animation: rise-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: white;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.nav-link {
+  position: relative;
+  color: #77736a;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 200ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 1px;
+  background: #c9a227;
+  transition: width 250ms ease;
+}
+
+.nav-link:hover {
+  color: #1c2521;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
