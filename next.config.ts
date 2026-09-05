@@ -2,11 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  basePath: "/SparcleStore",
+  assetPrefix: "/SparcleStore/",
 
   allowedDevOrigins: ["192.168.1.35"],
 
   images: {
-    unoptimized: true, // required for static export — remotePatterns won't work at runtime otherwise
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -22,10 +24,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-
-  // Uncomment ONLY if deploying to username.github.io/SparcleStore
-  // basePath: "/SparcleStore",
-  // assetPrefix: "/SparcleStore/",
 };
 
 export default nextConfig;
