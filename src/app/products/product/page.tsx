@@ -1,8 +1,6 @@
 'use client';
 
-'use client';
-
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,7 +17,7 @@ const currency = new Intl.NumberFormat('en-IN', {
   maximumFractionDigits: 0,
 });
 
-export default function ProductPage() {
+function ProductPageContent() {
   const searchParams = useSearchParams();
   const productId = searchParams.get('id');
 
@@ -347,5 +345,24 @@ export default function ProductPage() {
 
       </div>
     </main>
+  );
+}
+
+export default function ProductPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-white">
+          <div className="mx-auto flex min-h-[70vh] max-w-7xl items-center justify-center px-6">
+            <div className="text-center">
+              <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-black" />
+              <p className="mt-4 text-sm text-gray-500">Loading...</p>
+            </div>
+          </div>
+        </main>
+      }
+    >
+      <ProductPageContent />
+    </Suspense>
   );
 }
