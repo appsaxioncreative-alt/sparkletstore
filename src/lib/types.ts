@@ -17,6 +17,10 @@ export interface UserProfile {
   name: string;
   email: string;
   phone?: string;
+  address?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  photoURL?: string;
   createdAt: Date;
 }
 

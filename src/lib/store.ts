@@ -181,6 +181,18 @@ export async function upsertUserProfile(profile: UserProfile): Promise<void> {
   );
 }
 
+/** Updates only the fields passed in; never touches the others. */
+export async function updateUserProfile(
+  uid: string,
+  fields: Partial<Pick<UserProfile, 'name' | 'phone' | 'address' | 'latitude' | 'longitude' | 'photoURL'>>,
+): Promise<void> {
+  const data: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(fields)) {
+    if (value !== undefined) data[key] = value;
+  }
+  await setDoc(doc(db, 'users', uid), data, { merge: true });
+}
+
 export async function getUserProfile(uid: string): Promise<UserProfile | null> {
   const snap = await getDoc(doc(db, 'users', uid));
   if (!snap.exists()) return null;
@@ -190,6 +202,10 @@ export async function getUserProfile(uid: string): Promise<UserProfile | null> {
     name: data.name ?? '',
     email: data.email ?? '',
     phone: data.phone ?? undefined,
+    address: data.address ?? undefined,
+    latitude: data.latitude ?? null,
+    longitude: data.longitude ?? null,
+    photoURL: data.photoURL ?? undefined,
     createdAt: data.createdAt instanceof Timestamp ? data.createdAt.toDate() : new Date(),
   };
 }

@@ -16,7 +16,7 @@ import {
   User,
 } from 'firebase/auth';
 import { auth } from '../lib/firebase';
-import { upsertUserProfile, getUserProfile } from '../lib/store';
+import { upsertUserProfile, getUserProfile, updateUserProfile } from '../lib/store';
 import type { UserProfile } from '../lib/types';
 
 interface AuthContextValue {
@@ -27,6 +27,9 @@ interface AuthContextValue {
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
+  saveProfile: (
+    fields: Parameters<typeof updateUserProfile>[1],
+  ) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -77,9 +80,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setProfile(p);
   }
 
+  async function saveProfile(fields: Parameters<typeof updateUserProfile>[1]) {
+    if (!user) return;
+    await updateUserProfile(user.uid, fields);
+    if (fields.name) await updateProfile(user, { displayName: fields.name });
+    await refreshProfile();
+  }
+
   return (
     <AuthContext.Provider
-      value={{ user, profile, loading, signIn, signUp, signOut, refreshProfile }}
+      value={{ user, profile, loading, signIn, signUp, signOut, refreshProfile, saveProfile }}
     >
       {children}
     </AuthContext.Provider>

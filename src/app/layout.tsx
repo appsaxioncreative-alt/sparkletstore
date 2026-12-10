@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Fieldstone & Co.',
+  title: 'sparklet',
   description: 'Everyday goods, made to last.',
 };
 
