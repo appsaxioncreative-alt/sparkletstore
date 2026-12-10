@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'sparklet',
+  title: 'Sparklet',
   description: 'Everyday goods, made to last.',
 };
 

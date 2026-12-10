@@ -265,7 +265,7 @@ export default function HomePage() {
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
               <div>
                 <span className="rounded-full border border-[#DDD8CC] bg-white/70 px-4 py-1.5 text-[10px] tracking-[0.28em] uppercase text-[#77736A]">
-                  sparklet Collection
+                  Sparklet Collection
                 </span>
                 <h1 className="mt-5 font-[var(--font-fraunces)] text-4xl leading-[1.02] tracking-[-0.03em] sm:text-5xl">
                   Everyday <span className="italic">made beautiful.</span>

@@ -127,7 +127,7 @@ export default function Navbar() {
                 <span className="h-1 w-1 rounded-full bg-[#C9A227]" />
 
                 <span className="font-[var(--font-fraunces)] text-[24px] tracking-[-0.04em] sm:text-[28px]">
-                  sparklet
+                  Sparklet
                 </span>
 
                 <span className="h-1 w-1 rounded-full bg-[#C9A227]" />
