@@ -1,28 +1,34 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
   basePath: "/SparcleStore",
-  assetPrefix: "/SparcleStore/",
-
-  allowedDevOrigins: ["192.168.1.35"],
+  allowedDevOrigins: ["192.168.1.37"],
 
   images: {
-    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
-      },
-      {
-        protocol: "https",
-        hostname: "bblunt.com",
+        pathname: "/**",
       },
       {
         protocol: "https",
         hostname: "greencairoindia.com",
+        pathname: "/**",
       },
     ],
+  },
+
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/SparcleStore",
+        permanent: false,
+        basePath: false,
+      },
+    ];
   },
 };
 
